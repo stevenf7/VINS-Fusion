@@ -14,6 +14,7 @@ find_package(catkin REQUIRED COMPONENTS
     tf
     cv_bridge
     camera_models
+    rosbag
     image_transport)
 
 find_package(OpenCV 4 REQUIRED)
@@ -53,8 +54,11 @@ add_library(vins_lib
 target_link_libraries(vins_lib ${catkin_LIBRARIES} ${OpenCV_LIBS} ${CERES_LIBRARIES})
 
 
-add_executable(vins_node src/rosNodeTest.cpp)
+add_executable(vins_node src/ros_subscribe_node.cpp)
 target_link_libraries(vins_node vins_lib) 
+
+add_executable(vins_serial_node src/ros_serial_node.cpp)
+target_link_libraries(vins_serial_node vins_lib)
 
 add_executable(kitti_odom_test src/KITTIOdomTest.cpp)
 target_link_libraries(kitti_odom_test vins_lib) 

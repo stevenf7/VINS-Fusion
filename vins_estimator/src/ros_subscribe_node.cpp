@@ -239,6 +239,19 @@ int main(int argc, char **argv)
     printf("config_file: %s\n", argv[1]);
 
     readParameters(config_file);
+
+    // Allow the output path to optionally be overridden by ROS
+    std::string output_path_override;
+    if (n.getParam("output_path", output_path_override))
+    {
+        OUTPUT_FOLDER = output_path_override;
+        VINS_RESULT_PATH = OUTPUT_FOLDER + "/vio.csv";
+        EX_CALIB_RESULT_PATH = OUTPUT_FOLDER + "/extrinsic_parameter.csv";
+        std::cout << "Output path overridden by ROS param: " << OUTPUT_FOLDER << std::endl;
+        std::ofstream fout(VINS_RESULT_PATH, std::ios::out);
+        fout.close();
+    }
+
     estimator.setParameter();
 
 #ifdef EIGEN_DONT_PARALLELIZE
